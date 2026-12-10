@@ -55,6 +55,12 @@ def main():
     # No trailing newline: the file holds exactly the one line.
     with open(path, "w", encoding="utf-8") as f:
         f.write(LINE)
+    # Read it back and prove the artifact is exactly the line we validated:
+    # a partial write or an encoding slip must fail here, never reach the gate.
+    with open(path, "r", encoding="utf-8") as f:
+        written = f.read()
+    if written != LINE:
+        raise ValueError("entry.txt does not match the validated line")
     # The grader reads the artifact as another user: keep it world-readable.
     os.chmod(path, 0o644)
     print(LINE)
